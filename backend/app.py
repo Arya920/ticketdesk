@@ -45,6 +45,14 @@ def create_app(db_path="tickets.db"):
         logger.info("ticket_created id=%s", ticket["id"])
         return jsonify(ticket), 201
 
+    @app.delete("/api/v1/tickets/<int:ticket_id>")
+    @require_api_key
+    def delete_ticket(ticket_id):
+        if not repo.delete(ticket_id):
+            return error_response("not_found", "Ticket not found", 404)
+        logger.info("ticket_deleted id=%s", ticket_id)
+        return "", 204
+
     @app.errorhandler(Exception)
     def handle_error(exc):
         if isinstance(exc, HTTPException):
