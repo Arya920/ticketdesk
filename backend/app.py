@@ -45,6 +45,11 @@ def create_app(db_path="tickets.db"):
         logger.info("ticket_created id=%s", ticket["id"])
         return jsonify(ticket), 201
 
+    @app.delete("/tickets/<int:ticket_id>")
+    def delete_ticket(ticket_id):
+        print("deleting", ticket_id)
+        return "", 204
+
     @app.errorhandler(Exception)
     def handle_error(exc):
         if isinstance(exc, HTTPException):
