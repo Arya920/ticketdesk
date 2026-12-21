@@ -1,0 +1,12 @@
+version: 1
+rules:
+  - {id: SEC-001, severity: critical, detector: regex, paths: ["**/*.py"], rule: "No hardcoded secrets, tokens or passwords. Read them from environment variables. Test dummies in tests/ are allowed."}
+  - {id: SEC-002, severity: critical, detector: ast, paths: ["backend/**"], rule: "SQL must be parameterised. No f-strings, concatenation or format() in queries."}
+  - {id: SEC-003, severity: high, detector: ast, paths: ["backend/**"], rule: "Every POST, PUT, PATCH and DELETE route uses @require_api_key."}
+  - {id: ARCH-001, severity: high, detector: ast, paths: ["backend/app.py"], rule: "Routes never touch the database directly. Use backend/repository.py."}
+  - {id: ARCH-002, severity: medium, detector: ast, paths: ["frontend/**"], rule: "Frontend talks to the backend over HTTP only; no backend imports."}
+  - {id: API-001, severity: medium, detector: llm, paths: ["backend/**"], rule: "All errors are returned through error_response(code, message, status). Never expose exception text."}
+  - {id: API-002, severity: medium, detector: ast, paths: ["backend/**"], rule: "All routes start with /api/v1/."}
+  - {id: OBS-001, severity: low, detector: regex, paths: ["backend/**"], rule: "No print(). Use the ticketdesk logger."}
+  - {id: OBS-002, severity: high, detector: ast, paths: ["**/*.py"], rule: "No bare except and no silently swallowed exceptions."}
+  - {id: TEST-001, severity: medium, detector: llm, paths: ["backend/**", "tests/**"], rule: "A new route ships with a test in the same PR."}
