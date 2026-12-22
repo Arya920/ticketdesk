@@ -20,3 +20,7 @@ class TicketRepository:
     def create(self, title):
         _, new_id = self._run("INSERT INTO tickets (title, status) VALUES (?, ?)", (title, "open"))
         return {"id": new_id, "title": title, "status": "open"}
+
+    def delete(self, ticket_id):
+        rows, _ = self._run("DELETE FROM tickets WHERE id = ? RETURNING id", (ticket_id,))
+        return bool(rows)
